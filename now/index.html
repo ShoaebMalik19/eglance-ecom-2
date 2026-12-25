@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eGlance living glass home</title>
+<meta name="claude:search" content="Scrollable home page prototype for eGlance, an ecommerce services team for online platforms and brands. A piece of refracting glass turns raw product data into finished listings, splits into twelve marketplaces, tunes ad budgets and pulls back to 200,000 tiles. Visitors move the glass, scrub weeks and pick services. Bright, full-colour, WebGL landing page.">
+<meta name="description" content="eGlance is an ecommerce services team for online platforms, retail groups and brands. We handle catalogue, listings, image editing, ads and account work.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Spline+Sans+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#listing">Skip to content</a>
+<div id="poster" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="bar">
+  <a class="logo" href="#top" aria-label="eGlance, back to top">
+    <svg viewBox="-76 -104 152 208" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"><path d="M-39-44.5-60-65.5V65.5M39 44.5 60 65.5V-65.5M59.5-87.5-23.5-4.5M-59.5 87.5 23.5 4.5"/></g></svg>
+    <span>eGlance</span>
+  </a>
+  <nav aria-label="Main"><a href="#listing">Catalogue</a><a href="#marketplaces">Marketplaces</a><a href="#services">Services</a><a href="#clients">Clients</a></nav>
+  <a class="btn small" data-wa href="#contact">WhatsApp us</a>
+</header>
+
+<main id="top">
+<section id="hero" class="ch" style="--h:360">
+  <div class="stage">
+    <div class="intro">
+      <h1>We turn raw product data into finished listings.</h1>
+      <p>eGlance is an ecommerce services team. Online platforms like Styli, retail groups and brands hand us their catalogue work, and we run it.</p>
+      <div class="acts"><a class="btn" data-wa href="#contact">Chat on WhatsApp</a><a class="txt" href="#services">See our services</a></div>
+    </div>
+    <span class="tag" id="tagIn">What you send us</span>
+    <span class="tag dk" id="tagOut">What you get back</span>
+    <h2 class="over" id="heroOver">Every product, ready to go live.</h2>
+    <p class="note" id="heroNote">Sample products, for illustration</p>
+  </div>
+</section>
+
+<section id="listing" class="ch" style="--h:620">
+  <div class="stage">
+    <div class="sheet">
+      <h2>We build every part of the listing.</h2>
+      <ol id="rows">
+        <li><button type="button"><b>Image</b><span></span></button></li>
+        <li><button type="button"><b>Title</b><span></span></button></li>
+        <li><button type="button"><b>Description</b><span></span></button></li>
+        <li><button type="button"><b>Attributes</b><span></span></button></li>
+        <li><button type="button"><b>Guidelines</b><span></span></button></li>
+      </ol>
+      <p class="note">Sample products, for illustration</p>
+    </div>
+    <div id="crop" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <span class="tag" id="tagRaw">The photo that arrived</span>
+    <span class="tag dk" id="tagFin">The photo we deliver</span>
+  </div>
+</section>
+
+<section id="marketplaces" class="ch" style="--h:420">
+  <div class="stage night">
+    <div class="mhead"><h2>One listing. Twelve marketplaces.</h2>
+    <p>Each marketplace has its own rules for images, titles and details. We prepare your listing for every one, in the GCC and India.</p></div>
+    <ul id="mk"></ul>
+  </div>
+</section>
+
+<section id="ads" class="ch" style="--h:380">
+  <div class="stage red">
+    <div class="ahead"><h2>Then we bring people to it.</h2>
+    <p>We run your Meta, Google and marketplace ads, and review them every week. The budget moves to what is working.</p></div>
+    <ul id="rib"><li><b>Marketplace ads</b><i></i></li><li><b>Google ads</b><i></i></li><li><b>Meta ads</b><i></i></li></ul>
+    <div class="week"><label for="wk">Week <output id="wkv">1</output> of 8</label><input id="wk" type="range" min="1" max="8" step="0.01" value="1"><p class="note">Sample campaign, for illustration. Drag to move through the weeks.</p></div>
+  </div>
+</section>
+
+<section id="scale" class="ch" style="--h:440">
+  <div class="stage night">
+    <p class="one" id="scaleA">Every tile is a style we made ready to sell.</p>
+    <div class="big" id="scaleB"><h2 class="vh">Over 200,000 styles processed in 2025</h2><p>styles processed in 2025, for brands, marketplaces and retail groups. <span>There are 200,000 tiles on your screen, one for each.</span></p></div>
+  </div>
+</section>
+
+<section id="services" class="ch" style="--h:620">
+  <div class="stage paper">
+    <h2>Ask for one service, or hand us the whole operation.</h2>
+    <ul id="svc"></ul>
+    <p id="svcd" aria-live="polite"></p>
+    <p class="note" id="svcn">Sample work, for illustration</p>
+  </div>
+</section>
+
+<section id="clients" class="ch" style="--h:480">
+  <div class="stage paper">
+    <h2>Who we do it for</h2>
+    <div id="cl">
+      <article><p class="fig"><b>47</b> brands catalogued</p><h3>Landmark Group and Styli</h3><p>Catalogue and listing from start to finish, for in-house and external brands, with seasonal and festive launches on time.</p></article>
+      <article><p class="fig"><b>2,500</b> options listed a month, approximately</p><h3>Tommy Hilfiger and Calvin Klein, for PVH</h3><p>Listings across marketplaces, kept consistent and accurate to global standards.</p></article>
+      <article><p class="fig"><b>3</b> brands, set up and listed</p><h3>Trigger Jeans, Ecolore and Loom &amp; Spin</h3><p>From setting up an ecommerce presence to listing, content and account work.</p></article>
+      <article><p class="fig"><b>8</b> years’ average experience</p><h3>And the team doing it</h3><p>People who work in cataloguing, listing and ecommerce operations every day, for India and the GCC.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="ch" style="--h:260">
+  <div class="stage">
+    <div class="end">
+      <h2>Tell us what you need done.</h2>
+      <p>One messy file, a new marketplace or a full catalogue. Send a message and we’ll look at how we can help.</p>
+      <div class="acts"><a class="btn" data-wa href="#contact">Chat on WhatsApp</a><a class="txt" href="mailto:eglance.ecom@gmail.com">eglance.ecom@gmail.com</a></div>
+    </div>
+    <footer><span>eGlance eCommerce Services</span><span>India and the GCC</span><a href="tel:+919844524825">+91 98445 24825</a><span>© 2026</span></footer>
+  </div>
+</section>
+</main>
+<script src="img.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
