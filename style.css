@@ -21,6 +21,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:
 .ch{position:relative;height:calc(var(--h)*var(--vh)/100)}
 .stage{position:sticky;top:0;height:var(--vh);overflow:clip} 
 .live .stage{position:fixed;inset:0 0 auto;pointer-events:none}
+/* words on screen sit on their own layers, so moving or fading them never repaints them */
+.live .stage{contain:layout paint}.live .stage:not(.off)>:is(.intro,.sheet,.mhead,.ahead,.week,#svc,#svcd,.end,h2){will-change:transform,translate,opacity}
 .live .stage>*{pointer-events:auto}.live .stage>#mk,.live .stage>#rib,.live .stage>#cl{pointer-events:none}
 .stage.off{opacity:0}.stage.off,.stage.off *{pointer-events:none!important}
 .note{font-size:14px;opacity:.72}
@@ -157,3 +159,5 @@ footer a{text-decoration:none}
 .gl #poster{visibility:hidden;transition:visibility 0s 1s}
 @media(max-width:760px){nav{display:none}}
 @media(max-height:700px) and (orientation:portrait){.intro .txt{display:none}#rows span{min-height:1.35em}#rows button{font-size:14.5px;padding:5px 0}.sheet h2{font-size:26px}.end h2{font-size:34px}.end p{font-size:16px;margin-top:10px;line-height:1.4}}
+/* a live blur over a moving picture is costly on phones */
+@media(hover:none){#bar::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:#e8ddd0f0}}

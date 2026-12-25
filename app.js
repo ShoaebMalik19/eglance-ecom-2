@@ -397,7 +397,7 @@ function layout(first){const w=root.clientWidth,h=cv.clientHeight||innerHeight,v
  /* clients: the big figures sit between the heading and the words */
  const at=vh-Math.max(...arts.map(a=>a.offsetHeight))-(parseFloat(getComputedStyle(arts[0]).bottom)||30),ct=ht+(low?0:6),fh=Math.min(at-ct-(low?4:18),W*(portrait?.98:.80)/2);
  S.fig=[W/2,ct+(at-ct)/2,fh,fh/2];S.fz=clamp((at-ct-18)/fh,1,1.48);
- S.tO=el.tO.offsetWidth;S.tR=el.tR.offsetWidth;S.rib=ribs.map(l=>l.offsetHeight);{const b=wk.getBoundingClientRect();S.wk={left:b.left,top:b.top,width:b.width,height:b.height}}
+ S.tO=el.tO.offsetWidth;S.tR=el.tR.offsetWidth;S.rib=ribs.map(l=>{if(!l.lastChild.textContent)l.lastChild.textContent='33%';return l.offsetHeight});{const b=wk.getBoundingClientRect();S.wk={left:b.left,top:b.top,width:b.width,height:b.height}}
  measure()}
 function measure(){secs=$$('.ch').map(e=>{const r=e.getBoundingClientRect();return{id:e.id,top:r.top+scrollY,h:e.offsetHeight-S.vh}})}
 
