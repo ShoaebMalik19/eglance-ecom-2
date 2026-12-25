@@ -6,12 +6,36 @@
 <title>eGlance living glass home</title>
 <meta name="claude:search" content="Scrollable home page prototype for eGlance, an ecommerce services team for online platforms and brands. A piece of refracting glass turns raw product data into finished listings, splits into twelve marketplaces, tunes ad budgets and pulls back to 200,000 tiles. Visitors move the glass, scrub weeks and pick services. Bright, full-colour, WebGL landing page.">
 <meta name="description" content="eGlance is an ecommerce services team for online platforms, retail groups and brands. We handle catalogue, listings, image editing, ads and account work.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Spline+Sans+Mono:wght@400&display=swap">
+<meta name="theme-color" content="#e8ddd0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-104 -104 208 208'%3E%3Cg fill='none' stroke='%231c1411' stroke-width='22' stroke-linecap='round'%3E%3Cpath d='M-39-44.5-60-65.5V65.5M39 44.5 60 65.5V-65.5M59.5-87.5-23.5-4.5M-59.5 87.5 23.5 4.5'/%3E%3C/g%3E%3C/svg%3E">
+<script>/* start fetching the pictures straight away, and show the loader only where scripts run */
+document.documentElement.className='js';
+(function(){var P=self.EG_PIC={},n=0,done=0;self.EG_PART=function(){return done/n};
+function get(k,u){n++;P[k]=new Promise(function(ok,no){var again=true,i=new Image;i.decoding='async';i.fetchPriority='high';i.onload=function(){(i.decode?i.decode():Promise.resolve()).catch(function(){}).then(function(){done++;self.EG_STEP&&EG_STEP();ok(i)})};
+i.onerror=function(){if(again){again=false;i.src='img/'+u+'?again'}else no(new Error(u))};i.src='img/'+u});P[k].catch(function(){})}
+'chair headphones lipstick mug perfume speaker sunglasses tee vase watch'.split(' ').forEach(function(k){get(k+'0',k+'-clean.webp');get(k+'1',k+'-raw.webp')});
+[0,1,2].forEach(function(k){get('cut'+k,'cut-'+k+'.webp');get('big'+k,'rawbig-'+k+'.webp')})})()</script>
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spline-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#listing">Skip to content</a>
+<div id="load"><p class="vh" role="status">Loading</p>
+  <div class="ln" aria-hidden="true">
+    <div class="w"><div class="w"><span class="rw">chair 1seat GRN fabrc</span></div></div>
+    <div class="w"><div class="w"><span class="fn">Lounge chair, fern</span></div></div>
+    <div class="tr"><div class="gls"><div class="st"><span class="fn">Lounge chair, fern</span></div></div></div>
+    <p class="pc">Loading <b>0</b>%</p>
+  </div>
+</div>
+<script>/* the loader: a glass lens crosses a messy line and leaves a finished one. Moved only by transforms, so it stays smooth while the page is being prepared */
+(function(){var L=document.getElementById('load'),w=L.querySelectorAll('.w'),tr=L.querySelector('.tr'),st=L.querySelector('.st'),b=L.querySelector('b'),at=0,shown=0;
+self.EG_LOAD=function(p,ms){if(p<=at&&p)return;at=p;var x=p*100,t='transform '+(ms||900)+'ms cubic-bezier(.25,.6,.3,1)',X=function(e,v){e.style.transition=t;e.style.transform=v};
+X(w[0],'translateX('+x+'%)');X(w[1],'translateX('+-x+'%)');X(w[2],'translateX('+(x-100)+'%)');X(w[3],'translateX('+(100-x)+'%)');X(tr,'translateX('+x+'%)');X(st,'translateX(calc(var(--r) - '+x*1.16+'%)) scale(1.16)')};
+self.EG_STEP=function(){EG_LOAD(.10+EG_PART()*.45)};
+EG_LOAD(0,1);requestAnimationFrame(function(){requestAnimationFrame(function(){EG_LOAD(Math.max(.10,at),700)})});
+(function f(){if(!L.isConnected)return;shown+=(at*100-shown)*(at<1?.12:.6);b.textContent=Math.round(shown);setTimeout(f,60)})()})()</script>
 <div id="poster" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -25,7 +49,7 @@
 </header>
 
 <main id="top">
-<section id="hero" class="ch" style="--h:360">
+<section id="hero" class="ch" style="--h:270">
   <div class="stage">
     <div class="intro">
       <h1>We turn raw product data into finished listings.</h1>
@@ -39,7 +63,7 @@
   </div>
 </section>
 
-<section id="listing" class="ch" style="--h:620">
+<section id="listing" class="ch" style="--h:440">
   <div class="stage">
     <div class="sheet">
       <h2>We build every part of the listing.</h2>
@@ -58,7 +82,7 @@
   </div>
 </section>
 
-<section id="marketplaces" class="ch" style="--h:420">
+<section id="marketplaces" class="ch" style="--h:310">
   <div class="stage night">
     <div class="mhead"><h2>One listing. Twelve marketplaces.</h2>
     <p>Each marketplace has its own rules for images, titles and details. We prepare your listing for every one, in the GCC and India.</p></div>
@@ -66,7 +90,7 @@
   </div>
 </section>
 
-<section id="ads" class="ch" style="--h:380">
+<section id="ads" class="ch" style="--h:290">
   <div class="stage red">
     <div class="ahead"><h2>Then we bring people to it.</h2>
     <p>We run your Meta, Google and marketplace ads, and review them every week. The budget moves to what is working.</p></div>
@@ -75,14 +99,14 @@
   </div>
 </section>
 
-<section id="scale" class="ch" style="--h:440">
+<section id="scale" class="ch" style="--h:330">
   <div class="stage night">
     <p class="one" id="scaleA">Every tile is a style we made ready to sell.</p>
     <div class="big" id="scaleB"><h2 class="vh">Over 200,000 styles processed in 2025</h2><p>styles processed in 2025, for brands, marketplaces and retail groups. <span>There are 200,000 tiles on your screen, one for each.</span></p></div>
   </div>
 </section>
 
-<section id="services" class="ch" style="--h:620">
+<section id="services" class="ch" style="--h:470">
   <div class="stage paper">
     <h2>Ask for one service, or hand us the whole operation.</h2>
     <ul id="svc"></ul>
@@ -91,7 +115,7 @@
   </div>
 </section>
 
-<section id="clients" class="ch" style="--h:480">
+<section id="clients" class="ch" style="--h:390">
   <div class="stage paper">
     <h2>Who we do it for</h2>
     <div id="cl">
@@ -103,7 +127,7 @@
   </div>
 </section>
 
-<section id="contact" class="ch" style="--h:260">
+<section id="contact" class="ch" style="--h:220">
   <div class="stage">
     <div class="end">
       <h2>Tell us what you need done.</h2>
@@ -114,7 +138,6 @@
   </div>
 </section>
 </main>
-<script src="img.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
